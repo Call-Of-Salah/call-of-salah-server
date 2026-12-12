@@ -1,4 +1,9 @@
 import { z } from 'zod';
+import { usernameSchema } from '../common/validation/username.js';
+
+export const checkUsernameQuerySchema = z.object({ username: usernameSchema });
+export type CheckUsernameQuery = z.infer<typeof checkUsernameQuerySchema>;
+export const checkUsernameResponseSchema = z.object({ available: z.boolean() });
 
 export const meResponseSchema = z.object({
   id: z.string(),

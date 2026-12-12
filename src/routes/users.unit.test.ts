@@ -171,3 +171,67 @@ describe('GET /v1/users/me', () => {
     expect(res.body.error).toBe('NOT_FOUND');
   });
 });
+
+describe('GET /v1/users/check-username', () => {
+  it('checks availability with a valid JWT before a users row exists', async () => {
+    const { app, signAccessToken, repositories } = await createTestApp({ users: [] });
+    const token = await signAccessToken('verified-but-not-registered');
+
+    const res = await request(app)
+      .get('/v1/users/check-username?username=New_User')
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.data).toEqual({ available: true });
+    expect(res.body.meta.request_id).toEqual(expect.any(String));
+    expect(repositories.userRepository.findByAuthUid).not.toHaveBeenCalled();
+    expect(repositories.userRepository.isUsernameTaken).toHaveBeenCalledExactlyOnceWith('New_User');
+  });
+
+  it('checks username uniqueness without regard to case', async () => {
+    const { app, bearer } = await createTestApp({ users: [buildFakeUser({ username: 'Ahmed' })] });
+    const token = await bearer();
+
+    const res = await request(app)
+      .get('/v1/users/check-username?username=ahmed')
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.data).toEqual({ available: false });
+  });
+
+  it('trims a valid username before checking', async () => {
+    const { app, bearer, repositories } = await createTestApp();
+    const token = await bearer();
+
+    const res = await request(app)
+      .get('/v1/users/check-username?username=%20New_User%20')
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(repositories.userRepository.isUsernameTaken).toHaveBeenCalledExactlyOnceWith('New_User');
+  });
+
+  it.each(['ab', 'a'.repeat(21), 'has space', 'has-hyphen', 'ümlaut', '']) (
+    'returns 422 INVALID_USERNAME for %j', async (username) => {
+      const { app, bearer } = await createTestApp();
+      const token = await bearer();
+
+      const res = await request(app)
+        .get(`/v1/users/check-username?username=${encodeURIComponent(username)}`)
+        .set('Authorization', `Bearer ${token}`);
+
+      expect(res.status).toBe(422);
+      expect(res.body.error).toBe('INVALID_USERNAME');
+    },
+  );
+
+  it('returns 401 when the JWT is missing', async () => {
+    const { app } = await createTestApp();
+
+    const res = await request(app).get('/v1/users/check-username?username=New_User');
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toBe('NO_TOKEN');
+  });
+});
