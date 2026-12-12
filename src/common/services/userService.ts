@@ -7,4 +7,8 @@ export class UserService {
   async getUser(id: string): Promise<UserModel | null> {
     return this.users.findById(id);
   }
+
+  async isUsernameAvailable(username: string): Promise<boolean> {
+    return !(await this.users.isUsernameTaken(username));
+  }
 }

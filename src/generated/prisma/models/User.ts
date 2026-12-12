@@ -29,6 +29,7 @@ export type UserMinAggregateOutputType = {
   authUid: string | null
   status: $Enums.AccountStatus | null
   role: $Enums.UserRole | null
+  username: string | null
   masjidId: string | null
   createdAt: Date | null
 }
@@ -38,6 +39,7 @@ export type UserMaxAggregateOutputType = {
   authUid: string | null
   status: $Enums.AccountStatus | null
   role: $Enums.UserRole | null
+  username: string | null
   masjidId: string | null
   createdAt: Date | null
 }
@@ -47,6 +49,7 @@ export type UserCountAggregateOutputType = {
   authUid: number
   status: number
   role: number
+  username: number
   masjidId: number
   createdAt: number
   _all: number
@@ -58,6 +61,7 @@ export type UserMinAggregateInputType = {
   authUid?: true
   status?: true
   role?: true
+  username?: true
   masjidId?: true
   createdAt?: true
 }
@@ -67,6 +71,7 @@ export type UserMaxAggregateInputType = {
   authUid?: true
   status?: true
   role?: true
+  username?: true
   masjidId?: true
   createdAt?: true
 }
@@ -76,6 +81,7 @@ export type UserCountAggregateInputType = {
   authUid?: true
   status?: true
   role?: true
+  username?: true
   masjidId?: true
   createdAt?: true
   _all?: true
@@ -158,6 +164,7 @@ export type UserGroupByOutputType = {
   authUid: string
   status: $Enums.AccountStatus
   role: $Enums.UserRole
+  username: string | null
   masjidId: string
   createdAt: Date
   _count: UserCountAggregateOutputType | null
@@ -188,6 +195,7 @@ export type UserWhereInput = {
   authUid?: Prisma.StringFilter<"User"> | string
   status?: Prisma.EnumAccountStatusFilter<"User"> | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  username?: Prisma.StringNullableFilter<"User"> | string | null
   masjidId?: Prisma.UuidFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   masjid?: Prisma.XOR<Prisma.MasjidScalarRelationFilter, Prisma.MasjidWhereInput>
@@ -198,6 +206,7 @@ export type UserOrderByWithRelationInput = {
   authUid?: Prisma.SortOrder
   status?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  username?: Prisma.SortOrderInput | Prisma.SortOrder
   masjidId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   masjid?: Prisma.MasjidOrderByWithRelationInput
@@ -211,6 +220,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   status?: Prisma.EnumAccountStatusFilter<"User"> | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  username?: Prisma.StringNullableFilter<"User"> | string | null
   masjidId?: Prisma.UuidFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   masjid?: Prisma.XOR<Prisma.MasjidScalarRelationFilter, Prisma.MasjidWhereInput>
@@ -221,6 +231,7 @@ export type UserOrderByWithAggregationInput = {
   authUid?: Prisma.SortOrder
   status?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  username?: Prisma.SortOrderInput | Prisma.SortOrder
   masjidId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -236,6 +247,7 @@ export type UserScalarWhereWithAggregatesInput = {
   authUid?: Prisma.StringWithAggregatesFilter<"User"> | string
   status?: Prisma.EnumAccountStatusWithAggregatesFilter<"User"> | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
+  username?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   masjidId?: Prisma.UuidWithAggregatesFilter<"User"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -245,6 +257,7 @@ export type UserCreateInput = {
   authUid: string
   status?: $Enums.AccountStatus
   role?: $Enums.UserRole
+  username?: string | null
   createdAt?: Date | string
   masjid: Prisma.MasjidCreateNestedOneWithoutUsersInput
 }
@@ -254,6 +267,7 @@ export type UserUncheckedCreateInput = {
   authUid: string
   status?: $Enums.AccountStatus
   role?: $Enums.UserRole
+  username?: string | null
   masjidId: string
   createdAt?: Date | string
 }
@@ -263,6 +277,7 @@ export type UserUpdateInput = {
   authUid?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   masjid?: Prisma.MasjidUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -272,6 +287,7 @@ export type UserUncheckedUpdateInput = {
   authUid?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   masjidId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -281,6 +297,7 @@ export type UserCreateManyInput = {
   authUid: string
   status?: $Enums.AccountStatus
   role?: $Enums.UserRole
+  username?: string | null
   masjidId: string
   createdAt?: Date | string
 }
@@ -290,6 +307,7 @@ export type UserUpdateManyMutationInput = {
   authUid?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -298,6 +316,7 @@ export type UserUncheckedUpdateManyInput = {
   authUid?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   masjidId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -317,6 +336,7 @@ export type UserCountOrderByAggregateInput = {
   authUid?: Prisma.SortOrder
   status?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   masjidId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -326,6 +346,7 @@ export type UserMaxOrderByAggregateInput = {
   authUid?: Prisma.SortOrder
   status?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   masjidId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -335,6 +356,7 @@ export type UserMinOrderByAggregateInput = {
   authUid?: Prisma.SortOrder
   status?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   masjidId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -394,6 +416,7 @@ export type UserCreateWithoutMasjidInput = {
   authUid: string
   status?: $Enums.AccountStatus
   role?: $Enums.UserRole
+  username?: string | null
   createdAt?: Date | string
 }
 
@@ -402,6 +425,7 @@ export type UserUncheckedCreateWithoutMasjidInput = {
   authUid: string
   status?: $Enums.AccountStatus
   role?: $Enums.UserRole
+  username?: string | null
   createdAt?: Date | string
 }
 
@@ -439,6 +463,7 @@ export type UserScalarWhereInput = {
   authUid?: Prisma.StringFilter<"User"> | string
   status?: Prisma.EnumAccountStatusFilter<"User"> | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  username?: Prisma.StringNullableFilter<"User"> | string | null
   masjidId?: Prisma.UuidFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }
@@ -448,6 +473,7 @@ export type UserCreateManyMasjidInput = {
   authUid: string
   status?: $Enums.AccountStatus
   role?: $Enums.UserRole
+  username?: string | null
   createdAt?: Date | string
 }
 
@@ -456,6 +482,7 @@ export type UserUpdateWithoutMasjidInput = {
   authUid?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -464,6 +491,7 @@ export type UserUncheckedUpdateWithoutMasjidInput = {
   authUid?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -472,6 +500,7 @@ export type UserUncheckedUpdateManyWithoutMasjidInput = {
   authUid?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -482,6 +511,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   authUid?: boolean
   status?: boolean
   role?: boolean
+  username?: boolean
   masjidId?: boolean
   createdAt?: boolean
   masjid?: boolean | Prisma.MasjidDefaultArgs<ExtArgs>
@@ -492,6 +522,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   authUid?: boolean
   status?: boolean
   role?: boolean
+  username?: boolean
   masjidId?: boolean
   createdAt?: boolean
   masjid?: boolean | Prisma.MasjidDefaultArgs<ExtArgs>
@@ -502,6 +533,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   authUid?: boolean
   status?: boolean
   role?: boolean
+  username?: boolean
   masjidId?: boolean
   createdAt?: boolean
   masjid?: boolean | Prisma.MasjidDefaultArgs<ExtArgs>
@@ -512,11 +544,12 @@ export type UserSelectScalar = {
   authUid?: boolean
   status?: boolean
   role?: boolean
+  username?: boolean
   masjidId?: boolean
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "authUid" | "status" | "role" | "masjidId" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "authUid" | "status" | "role" | "username" | "masjidId" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   masjid?: boolean | Prisma.MasjidDefaultArgs<ExtArgs>
 }
@@ -537,6 +570,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     authUid: string
     status: $Enums.AccountStatus
     role: $Enums.UserRole
+    username: string | null
     masjidId: string
     createdAt: Date
   }, ExtArgs["result"]["user"]>
@@ -967,6 +1001,7 @@ export interface UserFieldRefs {
   readonly authUid: Prisma.FieldRef<"User", 'String'>
   readonly status: Prisma.FieldRef<"User", 'AccountStatus'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
+  readonly username: Prisma.FieldRef<"User", 'String'>
   readonly masjidId: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
 }

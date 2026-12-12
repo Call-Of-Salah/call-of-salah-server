@@ -33,6 +33,12 @@ export class ValidationError extends AppError {
   }
 }
 
+export class UnprocessableEntityError extends AppError {
+  constructor(code: string, message: string, details?: ErrorDetail[]) {
+    super(HttpStatus.UNPROCESSABLE_ENTITY, code, message, details);
+  }
+}
+
 export class UnauthorizedError extends AppError {
   constructor(code = 'UNAUTHORIZED', message = 'Unauthorized') {
     super(HttpStatus.UNAUTHORIZED, code, message);

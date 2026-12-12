@@ -12,4 +12,12 @@ export class PrismaUserRepository implements UserRepository {
   async findByAuthUid(authUid: string): Promise<UserModel | null> {
     return this.prisma.user.findUnique({ where: { authUid } });
   }
+
+  async isUsernameTaken(username: string): Promise<boolean> {
+    const user = await this.prisma.user.findFirst({
+      where: { username: { equals: username, mode: 'insensitive' } },
+      select: { id: true },
+    });
+    return user !== null;
+  }
 }

@@ -75,6 +75,7 @@ model User {
   authUid   String        @unique @map("auth_uid") @db.VarChar(128)
   status    AccountStatus @default(PENDING_EMAIL_VERIFY)
   role      UserRole      @default(USER)
+  username  String?       @db.VarChar(20)
   masjidId  String        @map("masjid_id") @db.Uuid
   createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
 
